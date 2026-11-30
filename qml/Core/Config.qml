@@ -45,8 +45,6 @@ Singleton {
     showTopBar: true,
     showInfoPanel: true,
     showClock: true,
-    showWeather: true,
-    showStats: true,
     showSessionPanel: true,
     showKeyboard: true,
     showPower: true,
@@ -54,12 +52,12 @@ Singleton {
     showTagline: true,
     showFooter: true,
     showDots: true,
+    showGreeting: true,
+    auroraMotion: true,
     labelBubbles: true,
     bubbleOpacity: 62,
     sessionPanelExpanded: false,
     clock24h: true,
-    weatherCity: "",
-    weatherFahrenheit: false,
     rememberUser: true,
     rememberSession: true,
     defaultSession: ""
@@ -102,8 +100,6 @@ Singleton {
   readonly property color error: root.colors.error
   readonly property color textSoft: Qt.tint(root.text, Qt.rgba(root.bg.r, root.bg.g, root.bg.b, 0.03))
   readonly property color iconSoft: Qt.tint(root.text, Qt.rgba(root.bg.r, root.bg.g, root.bg.b, 0.22))
-
-  readonly property bool weatherWanted: root.v.showWeather && (root.v.layoutStyle === "classic" ? root.v.showInfoPanel : root.v.showClock)
 
   readonly property string fontFamily: root.v.font !== "" ? root.v.font : Qt.application.font.family
 

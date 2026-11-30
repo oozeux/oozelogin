@@ -284,7 +284,7 @@ in
     settings = mkOption {
       type = types.attrs;
       default = { };
-      example = { brand = "OozeLogin"; weatherCity = "City"; bgBlur = 20; };
+      example = { brand = "OozeLogin"; bgBlur = 20; };
       description = "Declarative defaults. Values saved from the settings window take priority.";
     };
 

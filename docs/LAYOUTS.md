@@ -10,6 +10,7 @@ Este documento explica cómo está organizada la pantalla de inicio de sesión, 
 | `split` | Dashboard | Reloj a la izquierda, divisor vertical, tarjeta de acceso y panel lateral con sesión, teclado, reiniciar y apagar. |
 | `ambient` | Minimalista | Sin tarjeta. Reloj grande, avatar, nombre y contraseña sobre el fondo. Luna, reiniciar y apagar arriba a la derecha; sesión y teclado abajo a la derecha. |
 | `classic` | Clásico | El diseño anterior: panel de información a la izquierda, panel de sesión a la derecha y acceso al centro. |
+| `aurora` | Aurora Glass | Fondo con luces de aurora y partículas, tarjeta de reloj arriba a la izquierda, avatar con anillo de gradiente giratorio, saludo según la hora, campo de cristal, dock inferior con sesión, teclado y energía sobre olas animadas. |
 
 Se cambia desde **Ajustes > Interfaz > Estilo de pantalla** o con `layoutStyle = "split"` en la configuración declarativa (ver abajo). Un valor desconocido cae a `single`.
 
@@ -29,9 +30,9 @@ qml/
 
 | Archivo | Responsabilidad |
 |---|---|
-| `Config.qml` | Lee y guarda la configuración. Valores por defecto en `defaults`. `Config.v` es la configuración final; `Config.weatherWanted` indica si hay que consultar el clima según el estilo activo. |
+| `Config.qml` | Lee y guarda la configuración. Valores por defecto en `defaults`. `Config.v` es la configuración final. |
 | `Auth.qml` | Conversación con greetd. Expone `username`, `shownName`, `avatarSource`, `sessionId`, estado de error y `submit()`. |
-| `Sys.qml` | Usuarios, sesiones, distribución de teclado (`setLayout`, `cycleLayout`), clima, estadísticas y acciones de energía (`reboot`, `poweroff`, `suspend`). |
+| `Sys.qml` | Usuarios, sesiones, distribución de teclado (`setLayout`, `cycleLayout`), batería y acciones de energía (`reboot`, `poweroff`, `suspend`). |
 | `Strings.qml` | Textos en español e inglés, fechas y hora. |
 | `Glyph.qml` | Códigos de iconos Nerd Font. |
 
@@ -63,13 +64,15 @@ Todo archivo de `Layouts/` debe ofrecer esta interfaz:
 
 **AmbientLayout**: `ClockBlock` con sombra, avatar, nombre en `Pill`, campo de contraseña, estado, tres `PowerButton` circulares arriba a la derecha y un `ControlBar` sin energía abajo a la derecha.
 
+**AuroraLayout**: `AuroraLights` (luces y partículas) y `AuroraWaves` (olas) de fondo, `TopBar` plana, tarjeta `Glass` con `AuroraClock`, `AuroraAvatar`, saludo (`Strings.greeting`) y nombre, campo de contraseña dentro de un `Glass` en forma de píldora, `StatusLine`, `UserChips`, `Tagline`, dock `Glass` con `ControlBar` (menús hacia arriba), marca inferior y `Dots`. Las posiciones se calculan a mano porque cada `Glass` debe ser hijo directo del layout.
+
 **ClassicLayout**: el `Scene` anterior movido tal cual: `TopBar`, `InfoPanel`, `SidePanel`, `AuthBlock`, `Tagline`, marca inferior y `Dots`.
 
 ## Componentes de Ui añadidos
 
 | Componente | Función |
 |---|---|
-| `ClockBlock` | Hora, fecha y clima en línea. Propiedades `timeSize`, `dateSize`, `shadow`. |
+| `ClockBlock` | Hora y fecha. Propiedades `timeSize`, `dateSize`, `shadow`. |
 | `PasswordField` | Campo de contraseña con sacudida de error, ojo y aviso de bloqueo de mayúsculas. |
 | `StatusLine` | Mensaje de estado, error o vista previa. |
 | `UserChips` | Lista de usuarios cuando hay más de uno. |
@@ -79,6 +82,11 @@ Todo archivo de `Layouts/` debe ofrecer esta interfaz:
 | `LanguageDrop` | Selector de teclado e idioma de la interfaz. |
 | `PowerButton` | Reiniciar, apagar o suspender. Pide confirmación con un segundo clic en 3 segundos. En vista previa no ejecuta nada. |
 | `ControlBar` | Fila con sesión, teclado y botones de energía. |
+| `AuroraLights` | Tres luces de gradiente radial que derivan lentamente y partículas ascendentes. Los tonos salen del color de acento. |
+| `AuroraAvatar` | Avatar con resplandor, anillo de gradiente cónico giratorio y aro exterior. |
+| `AuroraClock` | Hora y fecha con barra de acento vertical, pensado para ir dentro de un `Glass`. |
+| `AuroraWaves` | Dos olas translúcidas que se desplazan en bucle en el borde inferior. |
+| `ShadowFx` | Sombra suave reutilizable para textos. |
 
 `AuthBlock`, `TopBar` y `Scene` se modificaron: `AuthBlock` ahora usa `PasswordField`, `StatusLine` y `UserChips`; `TopBar` acepta `flat` y `showRight`.
 
@@ -87,12 +95,14 @@ Todo archivo de `Layouts/` debe ofrecer esta interfaz:
 | Opción | Estilos |
 |---|---|
 | `showTopBar`, `showTagline`, `showDots`, `showUsers`, `labelBubbles` | Todos |
-| `showClock`, `showWeather`, `clock24h` | Todos (en Clásico, `showClock` y `showWeather` viven en el panel de información) |
+| `showClock`, `clock24h` | Todos (en Clásico, `showClock` vive en el panel de información) |
 | `showSessionPanel` | Todos (selector de sesión) |
 | `showKeyboard` | Todos (selector de teclado e idioma) |
 | `showPower` | Todos |
-| `showInfoPanel`, `showStats`, `showFooter`, `sessionPanelExpanded` | Solo Clásico |
+| `showInfoPanel`, `showFooter`, `sessionPanelExpanded` | Solo Clásico |
 | `singleToolbar` | Solo Tarjeta única |
+| `showGreeting`, `auroraMotion` | Solo Aurora Glass. `auroraMotion` apaga luces, anillo y olas animados (útil en máquinas virtuales) |
+| `showInfoPanel`, `sessionPanelExpanded` | No aplican a Aurora Glass y se ocultan de los ajustes cuando está activo |
 
 ## Cómo añadir un estilo nuevo
 
@@ -108,4 +118,4 @@ El botón de suspender usa `systemctl suspend`. Una regla polkit para el usuario
 
 ## Configuración declarativa
 
-Los valores por defecto de cualquier opción se fijan en `services.oozelogin.settings` (NixOS) o en `/etc/oozelogin/settings.json` (Arch), por ejemplo `{ "layoutStyle": "split", "showStats": false }`. Lo que se guarda desde la ventana de ajustes tiene prioridad.
+Los valores por defecto de cualquier opción se fijan en `services.oozelogin.settings` (NixOS) o en `/etc/oozelogin/settings.json` (Arch), por ejemplo `{ "layoutStyle": "split", "showTagline": false }`. Lo que se guarda desde la ventana de ajustes tiene prioridad.

@@ -15,42 +15,16 @@ Singleton {
 
   property bool active: false
   property bool capsLock: false
-  property int cpu: 0
-  property real ramUsed: 0
-  property real ramTotal: 0
-  property int gpu: -1
   property int battery: -1
   property string batteryStatus: ""
   readonly property bool hasBattery: root.battery >= 0
   readonly property bool charging: root.batteryStatus === "Charging" || root.batteryStatus === "Full"
-  readonly property bool hasGpu: root.gpu >= 0
 
   property var users: []
   property var sessions: []
   property bool usersLoaded: false
   property bool sessionsLoaded: false
   property int layoutIndex: 0
-
-  property bool weatherOk: false
-  property real weatherTemp: 0
-  property int weatherCode: 0
-  property real weatherLat: 0
-  property real weatherLon: 0
-  property string weatherCityResolved: ""
-
-  readonly property var weatherInfo: root.describeWeather(root.weatherCode)
-
-  function describeWeather(code) {
-    if (code === 0) return { glyph: Glyph.sunny, key: "wxClear" }
-    if (code === 1 || code === 2) return { glyph: Glyph.partly, key: "wxPartly" }
-    if (code === 3) return { glyph: Glyph.cloudy, key: "wxCloudy" }
-    if (code === 45 || code === 48) return { glyph: Glyph.fog, key: "wxFog" }
-    if (code >= 51 && code <= 57) return { glyph: Glyph.rainy, key: "wxDrizzle" }
-    if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { glyph: Glyph.pouring, key: "wxRain" }
-    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { glyph: Glyph.snowy, key: "wxSnow" }
-    if (code >= 95) return { glyph: Glyph.storm, key: "wxStorm" }
-    return { glyph: Glyph.cloudy, key: "wxCloudy" }
-  }
 
   function reloadUsers() {
     usersProc.running = false
@@ -79,73 +53,12 @@ Singleton {
     layoutProc.running = true
   }
 
-  function refreshWeather() {
-    const city = String(Config.v.weatherCity || "").trim()
-    if (!root.active || city === "" || !Config.weatherWanted) { root.weatherOk = false; return }
-    if (root.weatherCityResolved === city && root.weatherLat !== 0) { wxProc.running = false; wxProc.running = true; return }
-    geoProc.running = false
-    geoProc.running = true
-  }
-
-  readonly property string weatherSig: Config.v.weatherCity + "|" + Config.v.weatherFahrenheit + "|" + Config.weatherWanted
-  onWeatherSigChanged: { if (Config.loaded) root.refreshWeather() }
-  onActiveChanged: { if (root.active && Config.loaded) root.refreshWeather() }
-
-  Connections {
-    target: Config
-    function onLoadedChanged() { if (Config.loaded) root.refreshWeather() }
-  }
-
-  Timer {
-    interval: 1800000
-    running: true
-    repeat: true
-    onTriggered: root.refreshWeather()
-  }
-
   Process {
     id: powerProc
   }
 
   Process {
     id: layoutProc
-  }
-
-  Process {
-    id: geoProc
-    command: ["curl", "-fsS", "--max-time", "8",
-      "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name=" + encodeURIComponent(String(Config.v.weatherCity || "").trim())]
-    stdout: StdioCollector {
-      onStreamFinished: {
-        try {
-          const j = JSON.parse(this.text)
-          if (j.results && j.results.length > 0) {
-            root.weatherLat = j.results[0].latitude
-            root.weatherLon = j.results[0].longitude
-            root.weatherCityResolved = String(Config.v.weatherCity || "").trim()
-            wxProc.running = false
-            wxProc.running = true
-          }
-        } catch (e) {}
-      }
-    }
-  }
-
-  Process {
-    id: wxProc
-    command: ["curl", "-fsS", "--max-time", "8",
-      "https://api.open-meteo.com/v1/forecast?latitude=" + root.weatherLat + "&longitude=" + root.weatherLon
-      + "&current=temperature_2m,weather_code&temperature_unit=" + (Config.v.weatherFahrenheit ? "fahrenheit" : "celsius")]
-    stdout: StdioCollector {
-      onStreamFinished: {
-        try {
-          const j = JSON.parse(this.text)
-          root.weatherTemp = j.current.temperature_2m
-          root.weatherCode = j.current.weather_code
-          root.weatherOk = true
-        } catch (e) {}
-      }
-    }
   }
 
   Process {
@@ -171,40 +84,21 @@ Singleton {
 
   Process {
     id: statsProc
-    running: root.active && (Config.v.showStats || Config.v.showTopBar)
+    running: root.active && Config.v.showTopBar
     command: ["sh", "-c", [
-      'pt=0; pi=0',
       'while :; do',
-      '  read -r _ a b c d e f g h _ < /proc/stat',
-      '  t=$((a+b+c+d+e+f+g+h)); i=$((d+e))',
-      '  dt=$((t-pt)); di=$((i-pi)); pt=$t; pi=$i',
-      '  cpu=0; [ "$dt" -gt 0 ] && cpu=$(( (dt-di)*100/dt ))',
-      '  set -- $(awk \'/^MemTotal:/{t=$2}/^MemAvailable:/{a=$2}END{print t,a}\' /proc/meminfo)',
-      '  mt=$1; ma=$2',
-      '  gpu=-1',
-      '  for f in /sys/class/drm/card*/device/gpu_busy_percent; do [ -r "$f" ] && { gpu=$(cat "$f"); break; }; done',
-      '  if [ "$gpu" = -1 ] && command -v nvidia-smi >/dev/null 2>&1; then',
-      '    g=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1)',
-      '    [ -n "$g" ] && gpu=$g',
-      '  fi',
       '  bp=-1; bs=""',
       '  for b in /sys/class/power_supply/BAT*; do [ -r "$b/capacity" ] && { bp=$(cat "$b/capacity"); bs=$(cat "$b/status" 2>/dev/null); break; }; done',
-      '  echo "$cpu|$mt|$ma|$gpu|$bp|$bs"',
-      '  sleep 2',
+      '  echo "$bp|$bs"',
+      '  sleep 5',
       'done'
     ].join("\n")]
     stdout: SplitParser {
       onRead: line => {
         const p = line.split("|")
-        if (p.length < 6) return
-        root.cpu = Math.max(0, Math.min(100, parseInt(p[0]) || 0))
-        const total = (parseInt(p[1]) || 0) / 1048576
-        const avail = (parseInt(p[2]) || 0) / 1048576
-        root.ramTotal = total
-        root.ramUsed = Math.max(0, total - avail)
-        root.gpu = parseInt(p[3])
-        root.battery = parseInt(p[4])
-        root.batteryStatus = String(p[5]).trim()
+        if (p.length < 2) return
+        root.battery = parseInt(p[0])
+        root.batteryStatus = String(p[1]).trim()
       }
     }
   }

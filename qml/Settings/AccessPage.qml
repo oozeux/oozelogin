@@ -30,10 +30,29 @@ Page {
 
     ToggleRow { label: Strings.t("rememberUser"); key: "rememberUser" }
     ToggleRow { label: Strings.t("rememberSession"); key: "rememberSession" }
-    FormRow {
-      label: Strings.t("defaultSession")
-      last: true
-      Choice {
+    Item {
+      Layout.fillWidth: true
+      implicitHeight: sessionLabel.implicitHeight + sessionChoice.implicitHeight + 36
+
+      Label {
+        id: sessionLabel
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+        anchors.right: parent.right
+        anchors.rightMargin: 16
+        y: 14
+        text: Strings.t("defaultSession")
+        font.pixelSize: 15
+      }
+
+      ChoiceWrap {
+        id: sessionChoice
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+        anchors.right: parent.right
+        anchors.rightMargin: 16
+        anchors.top: sessionLabel.bottom
+        anchors.topMargin: 10
         model: sessionModel
         current: Config.v.defaultSession
         onPicked: v => Config.set("defaultSession", v)

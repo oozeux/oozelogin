@@ -53,22 +53,4 @@ ColumnLayout {
       shadowVerticalOffset: 1
     }
   }
-
-  RowLayout {
-    Layout.alignment: Qt.AlignHCenter
-    Layout.topMargin: 6 * root.u
-    visible: Config.v.showWeather && Sys.weatherOk
-    spacing: 10 * root.u
-
-    Icon {
-      glyph: Sys.weatherInfo.glyph
-      font.pixelSize: 22 * root.u
-      color: Config.text
-    }
-    Label {
-      text: Math.round(Sys.weatherTemp) + (Config.v.weatherFahrenheit ? "°F" : "°C") + "  ·  " + Strings.t(Sys.weatherInfo.key)
-      font.pixelSize: 15 * root.u
-      color: Config.textSoft
-    }
-  }
 }

@@ -9,14 +9,15 @@ Page {
     hint: Strings.t("layoutSectionHint")
 
     FormRow {
-      last: Config.v.layoutStyle !== "single"
+      last: Config.v.layoutStyle !== "single" && Config.v.layoutStyle !== "aurora"
       label: Strings.t("layoutStyle")
       Choice {
         model: [
           { value: "single", label: Strings.t("layoutSingle") },
           { value: "split", label: Strings.t("layoutSplit") },
           { value: "ambient", label: Strings.t("layoutAmbient") },
-          { value: "classic", label: Strings.t("layoutClassic") }
+          { value: "classic", label: Strings.t("layoutClassic") },
+          { value: "aurora", label: Strings.t("layoutAurora") }
         ]
         current: Config.v.layoutStyle
         onPicked: v => Config.set("layoutStyle", v)
@@ -36,6 +37,20 @@ Page {
         onPicked: v => Config.set("singleToolbar", v)
       }
     }
+
+    ToggleRow {
+      visible: Config.v.layoutStyle === "aurora"
+      label: Strings.t("showGreeting")
+      key: "showGreeting"
+    }
+
+    ToggleRow {
+      visible: Config.v.layoutStyle === "aurora"
+      label: Strings.t("auroraMotion")
+      hint: Strings.t("auroraMotionHint")
+      key: "auroraMotion"
+      last: true
+    }
   }
 
   Section {
@@ -43,10 +58,8 @@ Page {
     hint: Strings.t("panelsHint")
 
     ToggleRow { label: Strings.t("showTopBar"); key: "showTopBar" }
-    ToggleRow { label: Strings.t("showInfoPanel"); key: "showInfoPanel" }
+    ToggleRow { visible: Config.v.layoutStyle !== "aurora"; label: Strings.t("showInfoPanel"); key: "showInfoPanel" }
     ToggleRow { label: Strings.t("showClock"); key: "showClock" }
-    ToggleRow { label: Strings.t("showWeather"); key: "showWeather" }
-    ToggleRow { label: Strings.t("showStats"); key: "showStats" }
     ToggleRow { label: Strings.t("showSessionPanel"); key: "showSessionPanel" }
     ToggleRow { label: Strings.t("showKeyboard"); key: "showKeyboard" }
     ToggleRow { label: Strings.t("showPower"); key: "showPower" }
@@ -55,7 +68,7 @@ Page {
     ToggleRow { label: Strings.t("showFooter"); key: "showFooter" }
     ToggleRow { label: Strings.t("showDots"); key: "showDots" }
     ToggleRow { label: Strings.t("labelBubbles"); key: "labelBubbles" }
-    ToggleRow { label: Strings.t("sessionPanelExpanded"); key: "sessionPanelExpanded" }
+    ToggleRow { visible: Config.v.layoutStyle !== "aurora"; label: Strings.t("sessionPanelExpanded"); key: "sessionPanelExpanded" }
     ToggleRow { label: Strings.t("clock24h"); key: "clock24h"; last: true }
   }
 

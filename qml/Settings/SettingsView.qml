@@ -15,7 +15,6 @@ Rectangle {
     { glyph: Glyph.palette, label: "navAppearance" },
     { glyph: Glyph.dashboard, label: "navInterface" },
     { glyph: Glyph.users, label: "navAccess" },
-    { glyph: Glyph.sunny, label: "navWeather" },
     { glyph: Glyph.sync, label: "navOozeShell" }
   ]
 
@@ -188,7 +187,6 @@ Rectangle {
       AppearancePage {}
       InterfacePage {}
       AccessPage {}
-      WeatherPage {}
       OozeShellPage {}
     }
   }

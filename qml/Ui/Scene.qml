@@ -44,6 +44,11 @@ Item {
     ClassicLayout { u: root.u; backdrop: bg }
   }
 
+  Component {
+    id: auroraLayout
+    AuroraLayout { u: root.u; backdrop: bg }
+  }
+
   Loader {
     id: stage
     anchors.fill: parent
@@ -51,6 +56,7 @@ Item {
       if (root.style === "split") return splitLayout
       if (root.style === "ambient") return ambientLayout
       if (root.style === "classic") return classicLayout
+      if (root.style === "aurora") return auroraLayout
       return singleLayout
     }
   }

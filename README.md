@@ -28,8 +28,7 @@ Crea un modulo llamado oozelogin.nix y enlazalo en tu configuration.nix puedes v
     keyboardLayouts = [ "us" "latam" ];
     sync.enable = true;
     settings = {
-      showStats = false;
-      showWeather = false;
+      layoutStyle = "aurora";
     };
   };
 }
@@ -124,13 +123,13 @@ Para probar el instalador sin tocar el sistema: `DESTDIR=/tmp/stage ./install.sh
 
 ## Estilos de pantalla
 
-Hay cuatro estilos: `single` (por defecto), `split`, `ambient` y `classic`. Se eligen en Ajustes > Interfaz o con `layoutStyle` en `services.oozelogin.settings` (NixOS) o `/etc/oozelogin/settings.json` (Arch). Detalles y guía para crear más en [docs/LAYOUTS.md](docs/LAYOUTS.md).
+Hay cinco estilos: `single` (por defecto), `split`, `ambient`, `classic` y `aurora` (Aurora Glass). Se eligen en Ajustes > Interfaz o con `layoutStyle` en `services.oozelogin.settings` (NixOS) o `/etc/oozelogin/settings.json` (Arch). Detalles y guía para crear más en [docs/LAYOUTS.md](docs/LAYOUTS.md).
 
 ## Comandos
 
 | Comando | Qué hace |
 |---|---|
-| `oozelogin-settings` | Ventana de configuración (apariencia, paneles, acceso, clima, OozeShell) |
+| `oozelogin-settings` | Ventana de configuración (apariencia, paneles, acceso, OozeShell) |
 | `oozelogin-preview` | Abre el greeter en una ventana de prueba (contraseña de prueba: `ooze`) |
 | `oozelogin-sync` | Copia colores, fondo y avatar de OozeShell al greeter |
 

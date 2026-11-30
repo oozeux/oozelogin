@@ -51,7 +51,7 @@ El instalador usa pacman para: `greetd`, `greetd-tuigreet`, `polkit`, `python`, 
 | `FALLBACK_COMMAND` | Comando del greeter de respaldo |
 | `FALLBACK_TIMEOUT` | Segundos de espera antes de dar el greeter por fallido |
 
-`/etc/oozelogin/settings.json` guarda valores por defecto de la interfaz, por ejemplo `{ "layoutStyle": "split", "showStats": false }`. Lo guardado desde `oozelogin-settings` tiene prioridad.
+`/etc/oozelogin/settings.json` guarda valores por defecto de la interfaz, por ejemplo `{ "layoutStyle": "split", "showTagline": false }`. Lo guardado desde `oozelogin-settings` tiene prioridad.
 
 ## Qué instala y dónde
 
