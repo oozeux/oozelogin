@@ -20,7 +20,7 @@ Rectangle {
     id: flow
     x: 3
     y: 3
-    width: root.width - 6
+    width: Math.max(0, root.width - 6)
     spacing: 2
 
     Repeater {

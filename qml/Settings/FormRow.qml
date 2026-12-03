@@ -11,31 +11,31 @@ Item {
   property bool last: false
   default property alias control: slot.data
 
+  readonly property real textWidth: Math.max(0, width - slot.width - 48)
+
   Layout.fillWidth: true
   implicitHeight: Math.max(54, textCol.implicitHeight + 24)
 
-  ColumnLayout {
+  Column {
     id: textCol
-    anchors.left: parent.left
-    anchors.leftMargin: 16
-    anchors.right: slot.left
-    anchors.rightMargin: 16
+    x: 16
+    width: root.textWidth
     anchors.verticalCenter: parent.verticalCenter
     spacing: 2
 
     Label {
+      width: parent.width
       text: root.label
       font.pixelSize: 15
-      Layout.fillWidth: true
     }
     Label {
       visible: root.hint !== ""
+      width: parent.width
       text: root.hint
       font.pixelSize: 12
       color: Config.subtext
       wrapMode: Text.WordWrap
       elide: Text.ElideNone
-      Layout.fillWidth: true
     }
   }
 
@@ -48,7 +48,6 @@ Item {
   }
 
   Rectangle {
-
     antialiasing: true
     visible: !root.last
     anchors.left: parent.left

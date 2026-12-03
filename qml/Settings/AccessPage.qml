@@ -32,7 +32,7 @@ Page {
     ToggleRow { label: Strings.t("rememberSession"); key: "rememberSession" }
     Item {
       Layout.fillWidth: true
-      implicitHeight: sessionLabel.implicitHeight + sessionChoice.implicitHeight + 36
+      implicitHeight: sessionLabel.implicitHeight + sessionChoice.height + 36
 
       Label {
         id: sessionLabel
