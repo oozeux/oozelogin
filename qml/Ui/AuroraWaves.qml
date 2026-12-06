@@ -80,6 +80,7 @@ Item {
     width: wave.reach
     transform: Translate { id: bob }
     layer.enabled: true
+    layer.smooth: true
     layer.samples: 4
 
     NumberAnimation on x {
