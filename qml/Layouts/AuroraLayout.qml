@@ -11,6 +11,8 @@ Item {
   property string menu: ""
 
   readonly property real topInset: Config.v.showTopBar ? topBar.height : 0
+  readonly property color glassTint: Qt.tint(Config.bg, Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.22))
+  readonly property color glassRim: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.6)
   readonly property real fieldW: 500 * root.u
   readonly property real fieldH: 66 * root.u
   readonly property real statusH: 30 * root.u
@@ -20,7 +22,7 @@ Item {
   readonly property real chipsH: chips.visible ? chips.implicitHeight + 14 * root.u : 0
   readonly property real visibleH: 11 * root.u + root.identOffset + ident.height + 14 * root.u + root.fieldH + 4 * root.u + root.statusH + 2 * root.u + root.pillsH + root.chipsH
   readonly property real wantTop: (root.height - root.visibleH) / 2 + root.height * 0.03
-  readonly property real maxTop: root.height - 200 * root.u - root.visibleH
+  readonly property real maxTop: root.height - 230 * root.u - root.visibleH
   readonly property real ringTop: Math.max(root.topInset + 28 * root.u, Math.min(root.wantTop, root.maxTop))
 
   function focusInput() { pw.focusInput() }
@@ -60,6 +62,11 @@ Item {
     visible: Config.v.showClock
     backdrop: root.backdrop
     radius: Config.v.panelRadius * 1.5 * root.u
+    alpha: 0.34
+    tint: root.glassTint
+    rim: root.glassRim
+    rimWidth: 1.5
+    halo: 0.18
     width: clockBox.implicitWidth + 56 * root.u
     height: clockBox.implicitHeight + 32 * root.u
     x: 36 * root.u
@@ -218,7 +225,11 @@ Item {
     visible: tagline.visible
     backdrop: root.backdrop
     radius: height / 2
-    alpha: 0.6
+    alpha: 0.38
+    tint: root.glassTint
+    rim: root.glassRim
+    rimWidth: 1.2
+    halo: 0.14
     width: tagline.width + 48 * root.u
     height: tagline.height + 20 * root.u
     x: tagline.x - 24 * root.u
@@ -237,7 +248,11 @@ Item {
     visible: footer.visible
     backdrop: root.backdrop
     radius: height / 2
-    alpha: 0.6
+    alpha: 0.38
+    tint: root.glassTint
+    rim: root.glassRim
+    rimWidth: 1.2
+    halo: 0.14
     width: footer.width + 32 * root.u
     height: footer.height + 20 * root.u
     x: footer.x - 16 * root.u
@@ -271,7 +286,11 @@ Item {
     visible: dots.visible
     backdrop: root.backdrop
     radius: height / 2
-    alpha: 0.6
+    alpha: 0.38
+    tint: root.glassTint
+    rim: root.glassRim
+    rimWidth: 1.2
+    halo: 0.14
     width: dots.width + 32 * root.u
     height: dots.height + 22 * root.u
     x: dots.x - 16 * root.u

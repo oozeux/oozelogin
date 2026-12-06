@@ -13,7 +13,7 @@ Item {
   readonly property color tintB: Qt.hsla((root.hue + 0.86) % 1, 0.70, 0.66, 1)
 
   clip: true
-  height: 210 * u
+  height: 300 * u
 
   component Wave: Shape {
     id: wave
@@ -143,37 +143,37 @@ Item {
   Wave {
     height: root.height
     span: root.width + period
-    period: root.width * 0.95
-    amp: 42 * root.u
-    base: 104 * root.u
-    thick: 1.5 * root.u
-    glowThick: 7 * root.u
-    duration: 56000
+    period: root.width * 1.5
+    amp: 90 * root.u
+    base: 190 * root.u
+    thick: 1.6 * root.u
+    glowThick: 12 * root.u
+    duration: 64000
     colorA: root.tintA
     colorB: root.tintB
-    lineAlpha: 0.75
-    glowAlpha: 0.14
-    fillTop: 0.2
-    fillBottom: 0.05
+    lineAlpha: 0.7
+    glowAlpha: 0.16
+    fillTop: 0.22
+    fillBottom: 0.04
     moving: root.moving
   }
 
   Wave {
     height: root.height
     span: root.width + period
-    period: root.width * 0.62
-    amp: 28 * root.u
-    base: 128 * root.u
-    thick: 1.4 * root.u
-    glowThick: 7 * root.u
-    duration: 40000
+    period: root.width * 0.9
+    amp: 55 * root.u
+    base: 225 * root.u
+    thick: 1.5 * root.u
+    glowThick: 10 * root.u
+    duration: 44000
     reverse: true
     flip: true
     colorA: root.tintA
     colorB: root.tintB
     lineAlpha: 0.8
-    glowAlpha: 0.16
-    fillTop: 0.24
+    glowAlpha: 0.2
+    fillTop: 0.26
     fillBottom: 0.08
     moving: root.moving
   }
@@ -181,17 +181,17 @@ Item {
   Wave {
     height: root.height
     span: root.width + period
-    period: root.width * 0.8
-    amp: 22 * root.u
-    base: 150 * root.u
-    thick: 1.6 * root.u
-    glowThick: 8 * root.u
-    duration: 46000
+    period: root.width * 1.15
+    amp: 36 * root.u
+    base: 250 * root.u
+    thick: 1.7 * root.u
+    glowThick: 10 * root.u
+    duration: 52000
     colorA: root.tintA
     colorB: root.tintB
     lineAlpha: 0.9
-    glowAlpha: 0.18
-    fillTop: 0.3
+    glowAlpha: 0.22
+    fillTop: 0.32
     fillBottom: 0.14
     moving: root.moving
   }
@@ -199,19 +199,19 @@ Item {
   Wave {
     height: root.height
     span: root.width + period
-    period: root.width * 0.5
-    amp: 14 * root.u
-    base: 172 * root.u
-    thick: 1.7 * root.u
-    glowThick: 8 * root.u
-    duration: 32000
+    period: root.width * 0.62
+    amp: 20 * root.u
+    base: 272 * root.u
+    thick: 1.8 * root.u
+    glowThick: 9 * root.u
+    duration: 34000
     reverse: true
     flip: true
     colorA: root.tintA
     colorB: root.tintB
     lineAlpha: 0.95
-    glowAlpha: 0.2
-    fillTop: 0.38
+    glowAlpha: 0.24
+    fillTop: 0.4
     fillBottom: 0.24
     moving: root.moving
   }

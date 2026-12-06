@@ -8,6 +8,10 @@ Item {
   property Item backdrop: null
   property real radius: Config.v.panelRadius
   property real alpha: Config.v.panelOpacity / 100
+  property color tint: Config.bg
+  property color rim: Qt.rgba(1, 1, 1, 0.07)
+  property real rimWidth: 1
+  property real halo: 0
   default property alias content: holder.data
 
   Item {
@@ -45,13 +49,25 @@ Item {
   }
 
   Rectangle {
+    visible: root.halo > 0
+    antialiasing: true
+    anchors.fill: parent
+    anchors.margins: -3
+    radius: root.radius + 3
+    color: "transparent"
+    border.width: 4
+    border.color: Qt.rgba(root.rim.r, root.rim.g, root.rim.b, root.halo)
+    z: -1
+  }
+
+  Rectangle {
 
     antialiasing: true
     anchors.fill: parent
     radius: root.radius
-    color: Qt.rgba(Config.bg.r, Config.bg.g, Config.bg.b, Config.v.panelBlur ? root.alpha : Math.min(1, root.alpha + 0.25))
-    border.width: 1
-    border.color: Qt.rgba(1, 1, 1, 0.07)
+    color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b, Config.v.panelBlur ? root.alpha : Math.min(1, root.alpha + 0.25))
+    border.width: root.rimWidth
+    border.color: root.rim
   }
 
   Item {

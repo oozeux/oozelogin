@@ -85,7 +85,7 @@ Todo archivo de `Layouts/` debe ofrecer esta interfaz:
 | `AuroraLights` | Tres luces de gradiente radial que derivan lentamente y partículas ascendentes. Los tonos salen del color de acento. |
 | `AuroraAvatar` | Avatar con resplandor, anillo de gradiente cónico giratorio y aro exterior. |
 | `AuroraClock` | Hora grande y fecha con icono. Va dentro de un `Glass`. |
-| `AuroraWaves` | Cuatro olas de seno suave con relleno degradado, línea de degradado violeta a azul derivado del acento y halo. Cada capa tiene su periodo, amplitud y velocidad y se desplazan en direcciones opuestas. |
+| `AuroraWaves` | Cuatro olas grandes de seno suave con relleno degradado, línea de degradado violeta a azul derivado del acento y halo. Cada capa tiene su periodo, amplitud y velocidad y se desplazan en direcciones opuestas. |
 | `ShadowFx` | Sombra suave reutilizable para textos. |
 
 `AuthBlock`, `TopBar` y `Scene` se modificaron: `AuthBlock` ahora usa `PasswordField`, `StatusLine` y `UserChips`; `TopBar` acepta `flat` y `showRight`.
