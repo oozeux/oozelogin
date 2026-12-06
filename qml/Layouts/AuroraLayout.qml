@@ -20,7 +20,7 @@ Item {
   readonly property real chipsH: chips.visible ? chips.implicitHeight + 14 * root.u : 0
   readonly property real visibleH: 11 * root.u + root.identOffset + ident.height + 14 * root.u + root.fieldH + 4 * root.u + root.statusH + 2 * root.u + root.pillsH + root.chipsH
   readonly property real wantTop: (root.height - root.visibleH) / 2 + root.height * 0.03
-  readonly property real maxTop: root.height - 250 * root.u - root.visibleH
+  readonly property real maxTop: root.height - 200 * root.u - root.visibleH
   readonly property real ringTop: Math.max(root.topInset + 28 * root.u, Math.min(root.wantTop, root.maxTop))
 
   function focusInput() { pw.focusInput() }
@@ -55,11 +55,23 @@ Item {
     u: root.u
   }
 
-  AuroraClock {
+  Glass {
+    id: clockCard
     visible: Config.v.showClock
-    u: root.u
-    x: 64 * root.u
-    y: Math.max(40 * root.u, root.topInset + 6 * root.u)
+    backdrop: root.backdrop
+    radius: Config.v.panelRadius * 1.5 * root.u
+    width: clockBox.implicitWidth + 56 * root.u
+    height: clockBox.implicitHeight + 32 * root.u
+    x: 36 * root.u
+    y: root.topInset + 28 * root.u
+
+    AuroraClock {
+      id: clockBox
+      u: root.u
+      timeSize: 84
+      x: 28 * root.u
+      y: 16 * root.u
+    }
   }
 
   Row {
@@ -202,20 +214,43 @@ Item {
     y: pills.y + root.pillsH + 14 * root.u
   }
 
+  Glass {
+    visible: tagline.visible
+    backdrop: root.backdrop
+    radius: height / 2
+    alpha: 0.6
+    width: tagline.width + 48 * root.u
+    height: tagline.height + 20 * root.u
+    x: tagline.x - 24 * root.u
+    y: tagline.y - 10 * root.u
+  }
+
   Tagline {
     id: tagline
     u: root.u
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: 176 * root.u
+    anchors.bottomMargin: 34 * root.u
+  }
+
+  Glass {
+    visible: footer.visible
+    backdrop: root.backdrop
+    radius: height / 2
+    alpha: 0.6
+    width: footer.width + 32 * root.u
+    height: footer.height + 20 * root.u
+    x: footer.x - 16 * root.u
+    y: footer.y - 10 * root.u
   }
 
   Row {
+    id: footer
     visible: Config.v.showFooter && Config.v.footerBrand !== ""
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    anchors.leftMargin: 36 * root.u
-    anchors.bottomMargin: 176 * root.u
+    anchors.leftMargin: 52 * root.u
+    anchors.bottomMargin: 34 * root.u
     spacing: 10 * root.u
 
     Icon {
@@ -232,11 +267,23 @@ Item {
     }
   }
 
+  Glass {
+    visible: dots.visible
+    backdrop: root.backdrop
+    radius: height / 2
+    alpha: 0.6
+    width: dots.width + 32 * root.u
+    height: dots.height + 22 * root.u
+    x: dots.x - 16 * root.u
+    y: dots.y - 11 * root.u
+  }
+
   Dots {
+    id: dots
     u: root.u
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    anchors.rightMargin: 40 * root.u
-    anchors.bottomMargin: 176 * root.u
+    anchors.rightMargin: 52 * root.u
+    anchors.bottomMargin: 42 * root.u
   }
 }

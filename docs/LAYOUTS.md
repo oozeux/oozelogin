@@ -10,7 +10,7 @@ Este documento explica cómo está organizada la pantalla de inicio de sesión, 
 | `split` | Dashboard | Reloj a la izquierda, divisor vertical, tarjeta de acceso y panel lateral con sesión, teclado, reiniciar y apagar. |
 | `ambient` | Minimalista | Sin tarjeta. Reloj grande, avatar, nombre y contraseña sobre el fondo. Luna, reiniciar y apagar arriba a la derecha; sesión y teclado abajo a la derecha. |
 | `classic` | Clásico | El diseño anterior: panel de información a la izquierda, panel de sesión a la derecha y acceso al centro. |
-| `aurora` | Aurora Glass | Fondo con luces de aurora y partículas, reloj sin tarjeta arriba a la izquierda, energía arriba a la derecha, avatar con anillo giratorio, saludo entre líneas, nombre, campo de cristal y debajo sesión y teclado, todo sobre olas de varias capas. |
+| `aurora` | Aurora Glass | Fondo con luces de aurora y partículas, reloj en tarjeta de cristal arriba a la izquierda, energía arriba a la derecha, avatar con anillo giratorio, saludo entre líneas, nombre, campo de cristal y debajo sesión y teclado, todo sobre olas de varias capas. |
 
 Se cambia desde **Ajustes > Interfaz > Estilo de pantalla** o con `layoutStyle = "split"` en la configuración declarativa (ver abajo). Un valor desconocido cae a `single`.
 
@@ -64,7 +64,7 @@ Todo archivo de `Layouts/` debe ofrecer esta interfaz:
 
 **AmbientLayout**: `ClockBlock` con sombra, avatar, nombre en `Pill`, campo de contraseña, estado, tres `PowerButton` circulares arriba a la derecha y un `ControlBar` sin energía abajo a la derecha.
 
-**AuroraLayout**: `AuroraLights` y `AuroraWaves` de fondo, `TopBar` plana, `AuroraClock` arriba a la izquierda y tres `PowerButton` arriba a la derecha. En el centro, de arriba abajo: `AuroraAvatar`, saludo (`Strings.greeting`) entre dos líneas, nombre, campo de contraseña dentro de un `Glass` con borde de acento, `StatusLine`, `ControlBar` (sesión y teclado, menús hacia abajo) y `UserChips`. Abajo: `Tagline`, marca inferior y `Dots`. El bloque central se centra en vertical, algo por debajo del medio, y nunca invade las olas. Las posiciones se calculan a mano porque el `Glass` debe ser hijo directo del layout.
+**AuroraLayout**: `AuroraLights` y `AuroraWaves` de fondo, `TopBar` plana, `AuroraClock` dentro de una tarjeta `Glass` arriba a la izquierda y tres `PowerButton` arriba a la derecha. En el centro, de arriba abajo: `AuroraAvatar`, saludo (`Strings.greeting`) entre dos líneas, nombre, campo de contraseña dentro de un `Glass` con borde de acento, `StatusLine`, `ControlBar` (sesión y teclado, menús hacia abajo) y `UserChips`. Abajo: `Tagline`, marca inferior y `Dots`. El bloque central se centra en vertical, algo por debajo del medio, y nunca invade las olas. Las posiciones se calculan a mano porque el `Glass` debe ser hijo directo del layout.
 
 **ClassicLayout**: el `Scene` anterior movido tal cual: `TopBar`, `InfoPanel`, `SidePanel`, `AuthBlock`, `Tagline`, marca inferior y `Dots`.
 
@@ -84,7 +84,7 @@ Todo archivo de `Layouts/` debe ofrecer esta interfaz:
 | `ControlBar` | Fila con sesión, teclado y botones de energía. |
 | `AuroraLights` | Tres luces de gradiente radial que derivan lentamente y partículas ascendentes. Los tonos salen del color de acento. |
 | `AuroraAvatar` | Avatar con resplandor, anillo de gradiente cónico giratorio y aro exterior. |
-| `AuroraClock` | Hora grande y fecha con icono, sin tarjeta. |
+| `AuroraClock` | Hora grande y fecha con icono. Va dentro de un `Glass`. |
 | `AuroraWaves` | Cuatro olas de seno suave con relleno degradado, línea de degradado violeta a azul derivado del acento y halo. Cada capa tiene su periodo, amplitud y velocidad y se desplazan en direcciones opuestas. |
 | `ShadowFx` | Sombra suave reutilizable para textos. |
 
