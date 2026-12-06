@@ -104,12 +104,17 @@ Item {
       fillGradient: LinearGradient {
         x1: 0
         y1: 0
-        x2: wave.period
+        x2: wave.reach
         y2: 0
-        spread: ShapeGradient.RepeatSpread
-        GradientStop { position: 0.0; color: wave.tone(wave.tintFrom, wave.glowAlpha) }
-        GradientStop { position: 0.5; color: wave.tone(wave.tintTo, wave.glowAlpha) }
-        GradientStop { position: 1.0; color: wave.tone(wave.tintFrom, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 0 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 1 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 2 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 3 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 4 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 5 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 6 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 7 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.glowAlpha) }
+        GradientStop { position: Math.min(1, 8 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.glowAlpha) }
       }
       PathSvg { path: wave.glowPath }
     }
@@ -119,12 +124,17 @@ Item {
       fillGradient: LinearGradient {
         x1: 0
         y1: 0
-        x2: wave.period
+        x2: wave.reach
         y2: 0
-        spread: ShapeGradient.RepeatSpread
-        GradientStop { position: 0.0; color: wave.tone(wave.tintFrom, wave.lineAlpha) }
-        GradientStop { position: 0.5; color: wave.tone(wave.tintTo, wave.lineAlpha) }
-        GradientStop { position: 1.0; color: wave.tone(wave.tintFrom, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 0 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 1 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 2 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 3 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 4 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 5 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 6 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 7 * wave.half / wave.reach); color: wave.tone(wave.tintTo, wave.lineAlpha) }
+        GradientStop { position: Math.min(1, 8 * wave.half / wave.reach); color: wave.tone(wave.tintFrom, wave.lineAlpha) }
       }
       PathSvg { path: wave.linePath }
     }

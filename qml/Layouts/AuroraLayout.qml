@@ -20,7 +20,7 @@ Item {
   readonly property real chipsH: chips.visible ? chips.implicitHeight + 14 * root.u : 0
   readonly property real visibleH: 11 * root.u + root.identOffset + ident.height + 14 * root.u + root.fieldH + 4 * root.u + root.statusH + 2 * root.u + root.pillsH + root.chipsH
   readonly property real wantTop: (root.height - root.visibleH) / 2 + root.height * 0.03
-  readonly property real maxTop: root.height - 200 * root.u - root.visibleH
+  readonly property real maxTop: root.height - 250 * root.u - root.visibleH
   readonly property real ringTop: Math.max(root.topInset + 28 * root.u, Math.min(root.wantTop, root.maxTop))
 
   function focusInput() { pw.focusInput() }
@@ -207,7 +207,7 @@ Item {
     u: root.u
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: 30 * root.u
+    anchors.bottomMargin: 176 * root.u
   }
 
   Row {
@@ -215,7 +215,7 @@ Item {
     anchors.left: parent.left
     anchors.bottom: parent.bottom
     anchors.leftMargin: 36 * root.u
-    anchors.bottomMargin: 28 * root.u
+    anchors.bottomMargin: 176 * root.u
     spacing: 10 * root.u
 
     Icon {
@@ -237,6 +237,6 @@ Item {
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     anchors.rightMargin: 40 * root.u
-    anchors.bottomMargin: 34 * root.u
+    anchors.bottomMargin: 176 * root.u
   }
 }

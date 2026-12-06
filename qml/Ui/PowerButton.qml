@@ -97,6 +97,17 @@ Rectangle {
     z: 100
   }
 
+  Pill {
+    visible: area.containsMouse && !root.armed && !root.row
+    u: root.u
+    text: root.caption
+    pixelSize: 13
+    opacityBoost: 0.25
+    x: (root.width - width) / 2
+    y: root.tipBelow ? root.height + 8 * root.u : -height - 8 * root.u
+    z: 100
+  }
+
   MouseArea {
     id: area
     anchors.fill: parent
