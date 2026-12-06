@@ -18,6 +18,7 @@ install:
 		install -Dm755 $(ARCH)/bin/oozelogin-$$bin $(DESTDIR)/usr/bin/oozelogin-$$bin; \
 	done
 	install -Dm755 tools/oozelogin-sync $(DESTDIR)/usr/bin/oozelogin-sync
+	install -Dm755 tools/oozelogin-settings-toggle $(DESTDIR)/usr/bin/oozelogin-settings-toggle
 	install -Dm644 $(ARCH)/config/50-oozelogin.rules $(DESTDIR)/usr/share/polkit-1/rules.d/50-oozelogin.rules
 	install -Dm644 $(ARCH)/config/systemd/oozelogin-sync.service $(DESTDIR)/usr/lib/systemd/user/oozelogin-sync.service
 	install -Dm644 $(ARCH)/config/systemd/oozelogin-sync.path $(DESTDIR)/usr/lib/systemd/user/oozelogin-sync.path

@@ -50,6 +50,7 @@ Singleton {
     showPower: true,
     showUsers: true,
     showTagline: true,
+    rotatingMessages: true,
     showFooter: true,
     showDots: true,
     showGreeting: true,

@@ -84,6 +84,7 @@ Tu usuario debe estar en el grupo `users` (o cambia `services.oozelogin.group`).
 ```sh
 nix run github:oozeux/oozelogin#preview
 nix run github:oozeux/oozelogin#settings
+nix run github:oozeux/oozelogin#settings-toggle
 ```
 
 Fuera del módulo, la configuración y la caché viven en `~/.local/state/oozelogin` y `~/.cache/oozelogin`.
@@ -114,7 +115,8 @@ Sin `--enable` (instalador) el gestor de sesión actual no cambia. Prueba antes 
 
 | Ruta | Contenido |
 |---|---|
-| `qml/`, `tools/` | Interfaz y herramienta `oozelogin-sync`. Compartidos por todas las plataformas |
+| `qml/`, `tools/` | Interfaz y herramientas `oozelogin-sync` y `oozelogin-settings-toggle`. Compartidos por todas las plataformas |
+| `dev.sh` | Modo desarrollo sin instalar (ver [docs/DEV.md](docs/DEV.md)) |
 | `flake.nix`, `nix/` | NixOS: `packages`, `apps`, `overlays`, `nixosModules`, `devShells`, `checks`. `nix/package.nix` admite `override` y `nix/module.nix` define `services.oozelogin` |
 | `install.sh`, `uninstall.sh`, `Makefile` | Arch: instalador y reglas de instalación con `DESTDIR` |
 | `packaging/arch/` | Arch: scripts de arranque (`lib/`), lanzadores (`bin/`), configuración (`config/`) y `PKGBUILD` |
@@ -125,11 +127,20 @@ Para probar el instalador sin tocar el sistema: `DESTDIR=/tmp/stage ./install.sh
 
 Hay cinco estilos: `single` (por defecto), `split`, `ambient`, `classic` y `aurora` (Aurora Glass). Se eligen en Ajustes > Interfaz o con `layoutStyle` en `services.oozelogin.settings` (NixOS) o `/etc/oozelogin/settings.json` (Arch). Detalles y guía para crear más en [docs/LAYOUTS.md](docs/LAYOUTS.md).
 
+## Mensajes variados
+
+La frase inferior usa por defecto 20 mensajes distintos por idioma (español e inglés): 8 generales y 4 para cada momento del día (mañana, tarde y noche). En cada arranque se elige uno entre los generales y los del momento actual. Se controla en Ajustes > Interfaz > Textos > Mensajes variados o con `rotatingMessages` en `settings`. Al desactivarlo se muestra la frase propia de `tagline`.
+
+## Modo desarrollo
+
+`./dev.sh` abre los ajustes directamente desde `qml/` sin instalar nada. En NixOS entra solo al `devShell` del flake. Detalles en [docs/DEV.md](docs/DEV.md).
+
 ## Comandos
 
 | Comando | Qué hace |
 |---|---|
 | `oozelogin-settings` | Ventana de configuración (apariencia, paneles, acceso, OozeShell) |
+| `oozelogin-settings-toggle` | Abre los ajustes si están cerrados y los cierra si están abiertos. Pensado para un atajo de teclado |
 | `oozelogin-preview` | Abre el greeter en una ventana de prueba (contraseña de prueba: `ooze`) |
 | `oozelogin-sync` | Copia colores, fondo y avatar de OozeShell al greeter |
 
@@ -139,7 +150,7 @@ El botón **Probar** de la ventana de ajustes lanza la misma vista previa.
 
 `oozelogin-sync` lee `~/.cache/oozeshell/colors.json` (matugen), el fondo actual de awww y `~/.config/oozeshell/profile.toml` o `profile.json`, y lo copia a `/var/lib/oozelogin`. Se ejecuta solo cada vez que cambian esos archivos con `services.oozelogin.sync.enable = true` (NixOS) o `--sync` en el instalador (Arch). En la página **OozeShell** de los ajustes activas el uso de esos colores y ese fondo.
 
-Para abrir los ajustes desde OozeShell puedes lanzar `oozelogin-settings` desde un atajo o un botón.
+Para abrir y cerrar los ajustes desde OozeShell o un atajo usa `oozelogin-settings-toggle`. Ejemplo en Hyprland: `bind = SUPER, F10, exec, oozelogin-settings-toggle`.
 
 ## Notas
 

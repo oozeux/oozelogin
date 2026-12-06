@@ -8,9 +8,12 @@ Item {
   property real u: 1
 
   readonly property bool moving: Config.v.auroraMotion && root.visible
+  readonly property real hue: Config.primary.hslHue >= 0 ? Config.primary.hslHue : 0.58
+  readonly property color tintA: Qt.hsla(root.hue, 0.72, 0.68, 1)
+  readonly property color tintB: Qt.hsla((root.hue + 0.86) % 1, 0.70, 0.66, 1)
 
   clip: true
-  height: 130 * u
+  height: 210 * u
 
   component Wave: Shape {
     id: wave
@@ -19,23 +22,59 @@ Item {
     property real period: 600
     property real amp: 16
     property real base: 60
-    property real lineWidth: 1
-    property int duration: 26000
+    property real thick: 1.4
+    property real glowThick: 7
+    property int duration: 30000
     property bool reverse: false
+    property bool flip: false
     property bool moving: false
-    property color lineColor: Qt.rgba(1, 1, 1, 0.25)
-    property color fillTop: Qt.rgba(1, 1, 1, 0.10)
-    property color fillBottom: Qt.rgba(1, 1, 1, 0.02)
-    readonly property int steps: Math.ceil(wave.span / (wave.period / 2)) + 2
+    property color colorA: "white"
+    property color colorB: "white"
+    property real lineAlpha: 0.8
+    property real glowAlpha: 0.14
+    property real fillTop: 0.2
+    property real fillBottom: 0.05
 
-    function crest() {
-      let d = "M 0 " + wave.base + " Q " + (wave.period / 4) + " " + (wave.base - wave.amp) + " " + (wave.period / 2) + " " + wave.base
-      for (let i = 2; i <= wave.steps; i++) d += " T " + (i * wave.period / 2) + " " + wave.base
+    readonly property real half: wave.period / 2
+    readonly property int steps: Math.ceil(wave.span / wave.half) + 1
+    readonly property real reach: wave.steps * wave.half
+    readonly property color tintFrom: wave.flip ? wave.colorB : wave.colorA
+    readonly property color tintTo: wave.flip ? wave.colorA : wave.colorB
+
+    function tone(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
+
+    function forward(dy) {
+      const h = wave.half
+      const k = wave.amp * 4 / 3
+      let d = "M 0 " + (wave.base + dy)
+      for (let i = 0; i < wave.steps; i++) {
+        const y = wave.base + dy + (i % 2 === 0 ? -k : k)
+        d += " C " + (i * h + h * 0.4244) + " " + y + " " + (i * h + h * 0.5756) + " " + y + " " + ((i + 1) * h) + " " + (wave.base + dy)
+      }
       return d
     }
 
+    function backward(dy) {
+      const h = wave.half
+      const k = wave.amp * 4 / 3
+      let d = ""
+      for (let i = wave.steps - 1; i >= 0; i--) {
+        const y = wave.base + dy + (i % 2 === 0 ? -k : k)
+        d += " C " + (i * h + h * 0.5756) + " " + y + " " + (i * h + h * 0.4244) + " " + y + " " + (i * h) + " " + (wave.base + dy)
+      }
+      return d
+    }
+
+    function band(t) {
+      return wave.forward(-t / 2) + " L " + wave.reach + " " + (wave.base + t / 2) + wave.backward(t / 2) + " Z"
+    }
+
+    readonly property string bodyPath: wave.forward(0) + " L " + wave.reach + " " + wave.height + " L 0 " + wave.height + " Z"
+    readonly property string linePath: wave.band(wave.thick)
+    readonly property string glowPath: wave.band(wave.glowThick)
+
     anchors.bottom: parent.bottom
-    width: wave.steps * wave.period / 2
+    width: wave.reach
     layer.enabled: true
     layer.samples: 4
 
@@ -54,46 +93,116 @@ Item {
         y1: wave.base - wave.amp
         x2: 0
         y2: wave.height
-        GradientStop { position: 0.0; color: wave.fillTop }
-        GradientStop { position: 1.0; color: wave.fillBottom }
+        GradientStop { position: 0.0; color: wave.tone(wave.tintFrom, wave.fillTop) }
+        GradientStop { position: 1.0; color: wave.tone(wave.tintTo, wave.fillBottom) }
       }
-      PathSvg { path: wave.crest() + " L " + (wave.steps * wave.period / 2) + " " + wave.height + " L 0 " + wave.height + " Z" }
+      PathSvg { path: wave.bodyPath }
     }
 
     ShapePath {
-      strokeColor: wave.lineColor
-      strokeWidth: wave.lineWidth
-      fillColor: "transparent"
-      PathSvg { path: wave.crest() }
+      strokeColor: "transparent"
+      fillGradient: LinearGradient {
+        x1: 0
+        y1: 0
+        x2: wave.period
+        y2: 0
+        spread: ShapeGradient.RepeatSpread
+        GradientStop { position: 0.0; color: wave.tone(wave.tintFrom, wave.glowAlpha) }
+        GradientStop { position: 0.5; color: wave.tone(wave.tintTo, wave.glowAlpha) }
+        GradientStop { position: 1.0; color: wave.tone(wave.tintFrom, wave.glowAlpha) }
+      }
+      PathSvg { path: wave.glowPath }
+    }
+
+    ShapePath {
+      strokeColor: "transparent"
+      fillGradient: LinearGradient {
+        x1: 0
+        y1: 0
+        x2: wave.period
+        y2: 0
+        spread: ShapeGradient.RepeatSpread
+        GradientStop { position: 0.0; color: wave.tone(wave.tintFrom, wave.lineAlpha) }
+        GradientStop { position: 0.5; color: wave.tone(wave.tintTo, wave.lineAlpha) }
+        GradientStop { position: 1.0; color: wave.tone(wave.tintFrom, wave.lineAlpha) }
+      }
+      PathSvg { path: wave.linePath }
     }
   }
 
   Wave {
     height: root.height
     span: root.width + period
-    period: root.width * 0.7
-    amp: 18 * root.u
-    base: 70 * root.u
-    lineWidth: 1.2 * root.u
-    duration: 30000
+    period: root.width * 0.95
+    amp: 42 * root.u
+    base: 104 * root.u
+    thick: 1.5 * root.u
+    glowThick: 7 * root.u
+    duration: 56000
+    colorA: root.tintA
+    colorB: root.tintB
+    lineAlpha: 0.75
+    glowAlpha: 0.14
+    fillTop: 0.2
+    fillBottom: 0.05
     moving: root.moving
-    lineColor: Qt.rgba(1, 1, 1, 0.22)
-    fillTop: Qt.rgba(1, 1, 1, 0.09)
-    fillBottom: Qt.rgba(1, 1, 1, 0.02)
   }
 
   Wave {
     height: root.height
     span: root.width + period
-    period: root.width * 0.46
-    amp: 12 * root.u
-    base: 86 * root.u
-    lineWidth: 1 * root.u
-    duration: 22000
+    period: root.width * 0.62
+    amp: 28 * root.u
+    base: 128 * root.u
+    thick: 1.4 * root.u
+    glowThick: 7 * root.u
+    duration: 40000
     reverse: true
+    flip: true
+    colorA: root.tintA
+    colorB: root.tintB
+    lineAlpha: 0.8
+    glowAlpha: 0.16
+    fillTop: 0.24
+    fillBottom: 0.08
     moving: root.moving
-    lineColor: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.35)
-    fillTop: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.12)
-    fillBottom: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.02)
+  }
+
+  Wave {
+    height: root.height
+    span: root.width + period
+    period: root.width * 0.8
+    amp: 22 * root.u
+    base: 150 * root.u
+    thick: 1.6 * root.u
+    glowThick: 8 * root.u
+    duration: 46000
+    colorA: root.tintA
+    colorB: root.tintB
+    lineAlpha: 0.9
+    glowAlpha: 0.18
+    fillTop: 0.3
+    fillBottom: 0.14
+    moving: root.moving
+  }
+
+  Wave {
+    height: root.height
+    span: root.width + period
+    period: root.width * 0.5
+    amp: 14 * root.u
+    base: 172 * root.u
+    thick: 1.7 * root.u
+    glowThick: 8 * root.u
+    duration: 32000
+    reverse: true
+    flip: true
+    colorA: root.tintA
+    colorB: root.tintB
+    lineAlpha: 0.95
+    glowAlpha: 0.2
+    fillTop: 0.38
+    fillBottom: 0.24
+    moving: root.moving
   }
 }

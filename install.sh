@@ -143,6 +143,7 @@ cat <<DONE
 
 Prueba la pantalla sin cerrar sesión:   oozelogin-preview
 Abre los ajustes:                       oozelogin-settings
+Abre o cierra los ajustes:              oozelogin-settings-toggle
 Configuración del sistema:              /etc/oozelogin/oozelogin.conf
 Si no activaste greetd:                 sudo systemctl enable --force greetd.service
 Log del greeter:                        /var/cache/oozelogin/greeter.log

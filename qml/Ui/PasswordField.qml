@@ -7,6 +7,7 @@ Rectangle {
   property real u: 1
   property real fillAlpha: 0.58
   property bool reveal: false
+  property color restBorder: Qt.rgba(1, 1, 1, 0.12)
 
   function focusInput() { field.forceActiveFocus() }
 
@@ -16,7 +17,7 @@ Rectangle {
   radius: height / 2
   color: Qt.rgba(Config.bg.r, Config.bg.g, Config.bg.b, root.fillAlpha)
   border.width: 1
-  border.color: Auth.failed ? Config.error : (field.activeFocus ? Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.55) : Qt.rgba(1, 1, 1, 0.12))
+  border.color: Auth.failed ? Config.error : (field.activeFocus ? Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.55) : root.restBorder)
 
   Behavior on border.color { ColorAnimation { duration: 150 } }
 

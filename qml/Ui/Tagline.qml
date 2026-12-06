@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "../Core"
@@ -7,8 +8,15 @@ RowLayout {
 
   property real u: 1
 
+  readonly property string message: Config.v.rotatingMessages ? Strings.message(clock.date.getHours(), Config.randomSeed) : Config.v.tagline
+
   spacing: 26 * u
-  visible: Config.v.showTagline && Config.v.tagline !== ""
+  visible: Config.v.showTagline && root.message !== ""
+
+  SystemClock {
+    id: clock
+    precision: SystemClock.Minutes
+  }
 
   Rectangle {
 
@@ -20,7 +28,7 @@ RowLayout {
 
   Pill {
     u: root.u
-    text: Config.v.tagline.toUpperCase()
+    text: root.message.toUpperCase()
     pixelSize: 13
     letterSpacing: 4
     textColor: Qt.tint(Config.text, Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.4))

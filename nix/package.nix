@@ -9,6 +9,7 @@
   gawk,
   gnugrep,
   gnused,
+  procps,
   curl,
   systemd,
   quickshell,
@@ -74,6 +75,7 @@ stdenvNoCC.mkDerivation {
     mkdir -p $out/share/oozelogin $out/bin
     cp -r qml/. $out/share/oozelogin/
     install -Dm755 tools/oozelogin-sync $out/bin/oozelogin-sync
+    install -Dm755 tools/oozelogin-settings-toggle $out/bin/oozelogin-settings-toggle
     patchShebangs $out/bin
 
     makeWrapper ${quickshell}/bin/quickshell $out/bin/oozelogin-greeter \
@@ -93,6 +95,11 @@ stdenvNoCC.mkDerivation {
       --prefix PATH : ${binPath} \
       --set OOZELOGIN_PREVIEW 1 \
       ${envFlags}
+
+    wrapProgram $out/bin/oozelogin-settings-toggle \
+      --prefix PATH : ${lib.makeBinPath [ coreutils gnused procps ]} \
+      --set OOZELOGIN_SETTINGS_CMD $out/bin/oozelogin-settings \
+      --set OOZELOGIN_SETTINGS_QML $out/share/oozelogin/settings.qml
 
     wrapProgram $out/bin/oozelogin-sync ${
       lib.concatStringsSep " " (

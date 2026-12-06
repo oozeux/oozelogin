@@ -36,6 +36,8 @@ Singleton {
       layoutAurora: "Aurora Glass",
       auroraSection: "Aurora Glass",
       showGreeting: "Saludo según la hora",
+      rotatingMessages: "Mensajes variados",
+      rotatingMessagesHint: "20 frases distintas según idioma y hora. Desactívalo para usar tu propia frase",
       auroraMotion: "Animaciones de aurora",
       auroraMotionHint: "Luces, anillo y olas en movimiento. Desactívalo en equipos lentos o máquinas virtuales",
       greetMorning: "Buenos días",
@@ -161,6 +163,8 @@ Singleton {
       layoutAurora: "Aurora Glass",
       auroraSection: "Aurora Glass",
       showGreeting: "Time-based greeting",
+      rotatingMessages: "Varied messages",
+      rotatingMessagesHint: "20 different phrases by language and time of day. Turn off to use your own phrase",
       auroraMotion: "Aurora animations",
       auroraMotionHint: "Moving lights, ring and waves. Turn off on slow machines or virtual machines",
       greetMorning: "Good morning",
@@ -275,6 +279,69 @@ Singleton {
     }
   })
 
+  readonly property var messages: ({
+    es: {
+      any: [
+        "Un mejor mañana, empieza aquí",
+        "Qué bueno verte de nuevo",
+        "Tu espacio, a tu manera",
+        "Un paso a la vez",
+        "Todo está listo para ti",
+        "Haz que hoy cuente",
+        "Respira hondo, todo va bien",
+        "Pequeñas cosas, grandes ideas"
+      ],
+      morning: [
+        "Que tengas una mañana luminosa",
+        "Hoy es un buen día para crear",
+        "Empieza el día con calma",
+        "Café listo, ideas en camino"
+      ],
+      afternoon: [
+        "Sigue así, vas muy bien",
+        "Que la tarde te sea ligera",
+        "La tarde es tuya",
+        "Una pausa, un respiro y a continuar"
+      ],
+      night: [
+        "Descansa, mañana será otro día",
+        "La noche es buena compañera",
+        "Cierra el día con calma",
+        "Silencio, estrellas y buen código"
+      ]
+    },
+    en: {
+      any: [
+        "A better tomorrow starts here",
+        "Good to see you again",
+        "Your space, your way",
+        "One step at a time",
+        "Everything is ready for you",
+        "Make today count",
+        "Take a deep breath, all is well",
+        "Small things, big ideas"
+      ],
+      morning: [
+        "Have a bright morning",
+        "Today is a good day to create",
+        "Start the day calmly",
+        "Coffee is ready, ideas are coming"
+      ],
+      afternoon: [
+        "Keep it up, you are doing great",
+        "May the afternoon be light",
+        "The afternoon is yours",
+        "A pause, a breath, and back at it"
+      ],
+      night: [
+        "Rest up, tomorrow is another day",
+        "The night is good company",
+        "Wind down the day calmly",
+        "Silence, stars and good code"
+      ]
+    }
+  })
+
   readonly property var days: ({
     es: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
     en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
@@ -315,6 +382,22 @@ Singleton {
     if (hour >= 5 && hour < 12) return root.t("greetMorning")
     if (hour >= 12 && hour < 19) return root.t("greetAfternoon")
     return root.t("greetEvening")
+  }
+
+  function period(hour) {
+    if (hour >= 5 && hour < 12) return "morning"
+    if (hour >= 12 && hour < 19) return "afternoon"
+    return "night"
+  }
+
+  function messagePool(hour) {
+    const set = root.messages[root.lang] || root.messages.en
+    return set.any.concat(set[root.period(hour)])
+  }
+
+  function message(hour, seed) {
+    const pool = root.messagePool(hour)
+    return pool[Math.abs(seed) % pool.length]
   }
 
   function layoutName(code) {

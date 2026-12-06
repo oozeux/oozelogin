@@ -33,6 +33,7 @@ El instalador usa pacman para: `greetd`, `greetd-tuigreet`, `polkit`, `python`, 
 | Comando | Qué hace |
 |---|---|
 | `oozelogin-settings` | Ventana de configuración |
+| `oozelogin-settings-toggle` | Abre o cierra la ventana de configuración |
 | `oozelogin-preview` | Abre el greeter en una ventana de prueba (contraseña de prueba: `ooze`) |
 | `oozelogin-sync` | Copia colores, fondo y avatar de OozeShell al greeter |
 

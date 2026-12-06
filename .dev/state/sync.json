@@ -1,0 +1,19 @@
+{
+  "colors": {
+    "bg": "#0c141b",
+    "surface": "#192028",
+    "primary": "#92ccff",
+    "onPrimary": "#003351",
+    "text": "#dbe3ed",
+    "subtext": "#b7c7ea",
+    "error": "#ffb4ab"
+  },
+  "wallpaper": "oozeshell.png",
+  "users": {
+    "oozenix": {
+      "displayName": "Bebe",
+      "avatar": "avatars/oozenix.png"
+    }
+  },
+  "updated": 1796553727
+}

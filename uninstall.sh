@@ -32,7 +32,8 @@ fi
 say "Eliminando archivos"
 rm -rf "$DESTDIR/usr/share/oozelogin" "$DESTDIR/usr/lib/oozelogin" "$DESTDIR/usr/share/doc/oozelogin"
 rm -f "$DESTDIR/usr/bin/oozelogin-greeter" "$DESTDIR/usr/bin/oozelogin-preview" \
-      "$DESTDIR/usr/bin/oozelogin-settings" "$DESTDIR/usr/bin/oozelogin-sync"
+      "$DESTDIR/usr/bin/oozelogin-settings" "$DESTDIR/usr/bin/oozelogin-sync" \
+      "$DESTDIR/usr/bin/oozelogin-settings-toggle"
 rm -f "$DESTDIR/etc/polkit-1/rules.d/50-oozelogin.rules" \
       "$DESTDIR/usr/share/polkit-1/rules.d/50-oozelogin.rules" \
       "$DESTDIR/usr/lib/tmpfiles.d/oozelogin.conf" \

@@ -77,7 +77,12 @@ Page {
 
     TextRow { label: Strings.t("brand"); key: "brand" }
     TextRow { label: Strings.t("subtitle"); key: "subtitle" }
-    TextRow { label: Strings.t("tagline"); key: "tagline"; placeholder: "..." }
+    ToggleRow {
+      label: Strings.t("rotatingMessages")
+      hint: Strings.t("rotatingMessagesHint")
+      key: "rotatingMessages"
+    }
+    TextRow { visible: !Config.v.rotatingMessages; label: Strings.t("tagline"); key: "tagline"; placeholder: "..." }
     TextRow { label: Strings.t("footerBrand"); key: "footerBrand"; last: true }
   }
 }

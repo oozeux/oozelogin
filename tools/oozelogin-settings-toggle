@@ -1,0 +1,22 @@
+#!/bin/sh
+launcher="${OOZELOGIN_SETTINGS_CMD:-}"
+if [ -z "$launcher" ]; then
+  here="$(dirname "$0")"
+  if [ -x "$here/oozelogin-settings" ]; then launcher="$here/oozelogin-settings"; else launcher="oozelogin-settings"; fi
+fi
+
+if [ -n "${OOZELOGIN_SETTINGS_QML:-}" ]; then
+  target="$(printf %s "$OOZELOGIN_SETTINGS_QML" | sed 's/[][\.*^$+?(){}|/]/\\&/g')"
+else
+  target='[^ ]*oozelogin[^ ]*/settings\.qml'
+fi
+pattern="(^|/)(quickshell|qs|\.quickshell-wrapped)( .*)? -p ${target}( |\$)"
+
+pids="$(pgrep -u "$(id -u)" -f -- "$pattern")"
+
+if [ -n "$pids" ]; then
+  kill $pids
+  exit 0
+fi
+
+setsid -f "$launcher" "$@" >/dev/null 2>&1 </dev/null

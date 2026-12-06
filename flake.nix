@@ -25,6 +25,7 @@
         {
           default = app "oozelogin-settings";
           settings = app "oozelogin-settings";
+          settings-toggle = app "oozelogin-settings-toggle";
           preview = app "oozelogin-preview";
           sync = app "oozelogin-sync";
         });
@@ -40,7 +41,8 @@
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = [ pkgs.quickshell pkgs.python3 ];
+          packages = [ pkgs.quickshell pkgs.python3 pkgs.procps pkgs.util-linux ];
+          OOZELOGIN_DEV_FONTS = "${pkgs.nerd-fonts.symbols-only}/share/fonts";
         };
       });
 

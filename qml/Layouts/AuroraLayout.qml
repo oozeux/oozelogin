@@ -11,12 +11,17 @@ Item {
   property string menu: ""
 
   readonly property real topInset: Config.v.showTopBar ? topBar.height : 0
-  readonly property real fieldW: 440 * root.u
-  readonly property real fieldH: 60 * root.u
-  readonly property real statusH: 36 * root.u
-  readonly property real chipsH: chips.visible ? chips.implicitHeight + 12 * root.u : 0
-  readonly property real stackH: avatar.height + ident.height + 18 * root.u + root.fieldH + 6 * root.u + root.statusH + root.chipsH
-  readonly property real stackTop: Math.max(root.topInset + 16 * root.u, (root.height - root.stackH) / 2 - 24 * root.u)
+  readonly property real fieldW: 500 * root.u
+  readonly property real fieldH: 66 * root.u
+  readonly property real statusH: 30 * root.u
+  readonly property real pillsH: 44 * root.u
+  readonly property real ringSpan: 164 * root.u
+  readonly property real identOffset: root.ringSpan + 31 * root.u
+  readonly property real chipsH: chips.visible ? chips.implicitHeight + 14 * root.u : 0
+  readonly property real visibleH: 11 * root.u + root.identOffset + ident.height + 14 * root.u + root.fieldH + 4 * root.u + root.statusH + 2 * root.u + root.pillsH + root.chipsH
+  readonly property real wantTop: (root.height - root.visibleH) / 2 + root.height * 0.03
+  readonly property real maxTop: root.height - 200 * root.u - root.visibleH
+  readonly property real ringTop: Math.max(root.topInset + 28 * root.u, Math.min(root.wantTop, root.maxTop))
 
   function focusInput() { pw.focusInput() }
   function dismiss() { root.menu = "" }
@@ -50,19 +55,35 @@ Item {
     u: root.u
   }
 
-  Glass {
-    id: clockCard
+  AuroraClock {
     visible: Config.v.showClock
-    backdrop: root.backdrop
-    radius: Config.v.panelRadius * 1.5 * root.u
-    width: clockBox.implicitWidth
-    height: clockBox.implicitHeight
-    x: 36 * root.u
-    y: root.topInset + 16 * root.u
+    u: root.u
+    x: 64 * root.u
+    y: Math.max(40 * root.u, root.topInset + 6 * root.u)
+  }
 
-    AuroraClock {
-      id: clockBox
+  Row {
+    visible: Config.v.showPower
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.topMargin: 24 * root.u
+    anchors.rightMargin: 40 * root.u
+    spacing: 12 * root.u
+
+    PowerButton {
       u: root.u
+      kind: "suspend"
+      tipBelow: true
+    }
+    PowerButton {
+      u: root.u
+      kind: "restart"
+      tipBelow: true
+    }
+    PowerButton {
+      u: root.u
+      kind: "shutdown"
+      tipBelow: true
     }
   }
 
@@ -70,25 +91,56 @@ Item {
     id: avatar
     u: root.u
     x: (root.width - width) / 2
-    y: root.stackTop
+    y: root.ringTop - (avatar.height - root.ringSpan) / 2
   }
 
   Column {
     id: ident
     width: 520 * root.u
     x: (root.width - width) / 2
-    y: avatar.y + avatar.height - 8 * root.u
-    spacing: 4 * root.u
+    y: root.ringTop + root.identOffset
+    spacing: 6 * root.u
 
-    Label {
+    Item {
       visible: Config.v.showGreeting
       width: ident.width
-      horizontalAlignment: Text.AlignHCenter
-      text: Strings.greeting(tick.date.getHours()).toUpperCase()
-      font.pixelSize: 12 * root.u
-      font.weight: Font.DemiBold
-      font.letterSpacing: 4 * root.u
-      color: Qt.tint(Config.text, Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.55))
+      height: 18 * root.u
+
+      Row {
+        anchors.centerIn: parent
+        spacing: 16 * root.u
+
+        Rectangle {
+          anchors.verticalCenter: parent.verticalCenter
+          width: 44 * root.u
+          height: 1
+          gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0.0; color: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0) }
+            GradientStop { position: 1.0; color: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.6) }
+          }
+        }
+
+        Label {
+          anchors.verticalCenter: parent.verticalCenter
+          text: Strings.greeting(tick.date.getHours()).toUpperCase()
+          font.pixelSize: 12 * root.u
+          font.weight: Font.DemiBold
+          font.letterSpacing: 4 * root.u
+          color: Qt.tint(Config.text, Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.55))
+        }
+
+        Rectangle {
+          anchors.verticalCenter: parent.verticalCenter
+          width: 44 * root.u
+          height: 1
+          gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0.0; color: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.6) }
+            GradientStop { position: 1.0; color: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0) }
+          }
+        }
+      }
     }
 
     Label {
@@ -112,13 +164,14 @@ Item {
     width: root.fieldW
     height: root.fieldH
     x: (root.width - width) / 2
-    y: ident.y + ident.height + 18 * root.u
+    y: ident.y + ident.height + 14 * root.u
 
     PasswordField {
       id: pw
       anchors.fill: parent
       u: root.u
       fillAlpha: 0.10
+      restBorder: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.5)
     }
   }
 
@@ -127,15 +180,26 @@ Item {
     width: root.fieldW
     height: root.statusH
     x: (root.width - width) / 2
-    y: fieldGlass.y + fieldGlass.height + 6 * root.u
+    y: fieldGlass.y + fieldGlass.height + 4 * root.u
     u: root.u
+  }
+
+  ControlBar {
+    id: pills
+    u: root.u
+    withPower: false
+    up: false
+    menu: root.menu
+    x: (root.width - implicitWidth) / 2
+    y: status.y + status.height + 2 * root.u
+    onMenuToggled: name => root.toggleMenu(name)
   }
 
   UserChips {
     id: chips
     u: root.u
     x: (root.width - implicitWidth) / 2
-    y: status.y + status.height + 12 * root.u
+    y: pills.y + root.pillsH + 14 * root.u
   }
 
   Tagline {
@@ -144,28 +208,6 @@ Item {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
     anchors.bottomMargin: 30 * root.u
-  }
-
-  Glass {
-    id: dock
-    visible: dockBar.hasAny
-    backdrop: root.backdrop
-    radius: height / 2
-    alpha: 0.40
-    width: dockBar.implicitWidth + 48 * root.u
-    height: 64 * root.u
-    x: (root.width - width) / 2
-    y: (tagline.visible ? tagline.y : root.height - 30 * root.u) - 18 * root.u - height
-    z: root.menu !== "" ? 100 : 2
-
-    ControlBar {
-      id: dockBar
-      anchors.centerIn: parent
-      u: root.u
-      up: true
-      menu: root.menu
-      onMenuToggled: name => root.toggleMenu(name)
-    }
   }
 
   Row {
