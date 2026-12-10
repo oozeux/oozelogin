@@ -125,7 +125,7 @@ Para probar el instalador sin tocar el sistema: `DESTDIR=/tmp/stage ./install.sh
 
 ## Estilos de pantalla
 
-Hay cinco estilos: `single` (por defecto), `split`, `ambient`, `classic` y `aurora` (Aurora Glass). Se eligen en Ajustes > Interfaz o con `layoutStyle` en `services.oozelogin.settings` (NixOS) o `/etc/oozelogin/settings.json` (Arch). Detalles y guía para crear más en [docs/LAYOUTS.md](docs/LAYOUTS.md).
+Hay seis estilos: `classic` (por defecto), `single`, `split`, `ambient`, `aurora` (Aurora Glass) y `core` (Ooze Core). Se eligen en Ajustes > Interfaz o con `layoutStyle` en `services.oozelogin.settings` (NixOS) o `/etc/oozelogin/settings.json` (Arch). Detalles y guía para crear más en [docs/LAYOUTS.md](docs/LAYOUTS.md).
 
 ## Mensajes variados
 

@@ -9,15 +9,16 @@ Page {
     hint: Strings.t("layoutSectionHint")
 
     FormRow {
-      last: Config.v.layoutStyle !== "single" && Config.v.layoutStyle !== "aurora"
+      last: Config.v.layoutStyle !== "single" && Config.v.layoutStyle !== "aurora" && Config.v.layoutStyle !== "core"
       label: Strings.t("layoutStyle")
       Choice {
         model: [
+          { value: "classic", label: Strings.t("layoutClassic") },
           { value: "single", label: Strings.t("layoutSingle") },
           { value: "split", label: Strings.t("layoutSplit") },
           { value: "ambient", label: Strings.t("layoutAmbient") },
-          { value: "classic", label: Strings.t("layoutClassic") },
-          { value: "aurora", label: Strings.t("layoutAurora") }
+          { value: "aurora", label: Strings.t("layoutAurora") },
+          { value: "core", label: Strings.t("layoutCore") }
         ]
         current: Config.v.layoutStyle
         onPicked: v => Config.set("layoutStyle", v)
@@ -49,6 +50,14 @@ Page {
       label: Strings.t("auroraMotion")
       hint: Strings.t("auroraMotionHint")
       key: "auroraMotion"
+      last: true
+    }
+
+    ToggleRow {
+      visible: Config.v.layoutStyle === "core"
+      label: Strings.t("coreMelt")
+      hint: Strings.t("coreMeltHint")
+      key: "coreMelt"
       last: true
     }
   }

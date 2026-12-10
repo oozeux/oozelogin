@@ -138,6 +138,12 @@ Item {
       width: panel.width - 36 * root.u
       spacing: 8 * root.u
 
+      SectionLabel {
+        visible: Config.v.showSessionPanel || Config.v.showKeyboard
+        u: root.u
+        text: Strings.t("sectionSession")
+      }
+
       SessionDrop {
         Layout.fillWidth: true
         visible: Config.v.showSessionPanel
@@ -170,6 +176,12 @@ Item {
         color: Qt.rgba(1, 1, 1, 0.14)
       }
 
+      SectionLabel {
+        visible: Config.v.showPower
+        u: root.u
+        text: Strings.t("sectionPower")
+      }
+
       PowerButton {
         Layout.fillWidth: true
         visible: Config.v.showPower
@@ -184,6 +196,7 @@ Item {
         u: root.u
         kind: "shutdown"
         row: true
+        danger: true
       }
     }
   }

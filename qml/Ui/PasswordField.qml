@@ -7,7 +7,7 @@ Rectangle {
   property real u: 1
   property real fillAlpha: 0.58
   property bool reveal: false
-  property color restBorder: Qt.rgba(1, 1, 1, 0.12)
+  property color restBorder: Qt.rgba(Config.primary.r, Config.primary.g, Config.primary.b, 0.28)
 
   function focusInput() { field.forceActiveFocus() }
 

@@ -10,11 +10,13 @@ Rectangle {
   property bool row: false
   property bool armed: false
   property bool tipBelow: false
+  property bool danger: false
+  signal tapped()
 
   readonly property bool confirms: root.kind !== "suspend"
   readonly property string glyph: root.kind === "restart" ? Glyph.restart : (root.kind === "suspend" ? Glyph.moon : Glyph.power)
   readonly property string caption: root.kind === "restart" ? Strings.t("restart") : (root.kind === "suspend" ? Strings.t("suspend") : Strings.t("shutdown"))
-  readonly property color accent: root.armed ? Config.error : Config.textSoft
+  readonly property color accent: root.armed || root.danger ? Config.error : Config.textSoft
 
   function fire() {
     if (Config.preview) return
@@ -24,6 +26,7 @@ Rectangle {
   }
 
   function press() {
+    root.tapped()
     if (!root.confirms) { root.fire(); return }
     if (root.armed) {
       root.armed = false
@@ -73,7 +76,7 @@ Rectangle {
     Icon {
       glyph: root.glyph
       font.pixelSize: 22 * root.u
-      color: root.armed ? Config.error : Config.iconSoft
+      color: root.armed || root.danger ? Config.error : Config.iconSoft
       Layout.preferredWidth: 26 * root.u
     }
     Label {

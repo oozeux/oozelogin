@@ -11,7 +11,7 @@ Item {
   property string menu: ""
 
   readonly property bool below: Config.v.singleToolbar === "below"
-  readonly property real avatarHalf: 75 * u
+  readonly property real avatarHalf: 60 * u
   readonly property real topInset: Config.v.showTopBar ? topBar.height : 0
   readonly property real pad: 40 * u
   readonly property real gap: 16 * u
@@ -24,6 +24,7 @@ Item {
   TopBar {
     id: topBar
     flat: true
+    showRight: false
     visible: Config.v.showTopBar
     anchors.top: parent.top
     anchors.left: parent.left
@@ -88,6 +89,7 @@ Item {
         Layout.topMargin: 6 * root.u
         visible: !root.below && insideBar.hasAny
         u: root.u
+        withPower: false
         up: false
         menu: root.menu
         onMenuToggled: name => root.toggleMenu(name)
@@ -106,7 +108,21 @@ Item {
     y: card.y - height / 2
     z: card.z + 1
     u: root.u
-    size: 150
+    size: 120
+  }
+
+  RowLayout {
+    visible: Config.v.showPower
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.topMargin: 10 * root.u
+    anchors.rightMargin: 32 * root.u
+    spacing: 10 * root.u
+    z: 50
+
+    PowerButton { u: root.u; kind: "suspend"; tipBelow: true }
+    PowerButton { u: root.u; kind: "restart"; tipBelow: true }
+    PowerButton { u: root.u; kind: "shutdown"; tipBelow: true; danger: true }
   }
 
   Glass {
@@ -124,6 +140,7 @@ Item {
       id: belowControls
       anchors.centerIn: parent
       u: root.u
+      withPower: false
       up: false
       menu: root.menu
       onMenuToggled: name => root.toggleMenu(name)
